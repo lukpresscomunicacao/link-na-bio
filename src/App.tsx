@@ -32,7 +32,7 @@ export function App() {
         <Route path="/" element={<PaginasPage />} />
         <Route path="/paginas/:id" element={<EditorPage />} />
       </Route>
-      <Route path="/login" element={<LoginPage onLogin={() => undefined} />} />
+      <Route path="/login" element={sessao ? <Navigate to="/" replace /> : <LoginPage onLogin={() => undefined} />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
